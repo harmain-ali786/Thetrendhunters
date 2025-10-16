@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Trend Hunters | Exquisite Ladies Jewelry</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #d4af37;
+            --accent-light: #f4e4a8;
+            --text: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --card-bg: #1e1e1e;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Banner */
+        .discount-banner {
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            background-size: 200% 100%;
+            color: white;
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .banner-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scrollText 18s linear infinite;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes scrollText {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 5%;
+            background-color: rgba(10, 10, 10, 0.95);
+        }
+
+        .nav-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .nav-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-toggle span {
+            font-size: 14px;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 20px;
+            color: var(--accent);
+        }
+
+        .cart {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .cart:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-count {
+            background-color: var(--accent);
+            color: var(--primary);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-weight: 600;
+        }
+
+        /* Side Navigation */
+        .side-nav {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 320px;
+            height: 100vh;
+            background-color: var(--secondary);
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+            z-index: 1100;
+            transition: var(--transition);
+            padding: 80px 30px 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-nav.active {
+            left: 0;
+        }
+
+        .side-nav ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .side-nav ul li {
+            margin-bottom: 15px;
+        }
+
+        .side-nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 500;
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .side-nav ul li a:hover {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+
+        .side-nav ul li a:hover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 20px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 22px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .login-section {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .login-section a {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .login-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .login-link:hover {
+            color: var(--accent);
+        }
+
+        .login-section p {
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .create-account {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+
+        .create-account:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .language-currency {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .language, .currency {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .language:hover, .currency:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 120px 5% 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shop-now-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .shop-now-btn:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .shop-now-btn:hover::before {
+            left: 100%;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .about p {
+            font-size: 20px;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-secondary);
+        }
+
+        .read-about {
+            text-align: center;
+        }
+
+        .read-about-btn {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .read-about-btn:hover {
+            letter-spacing: 1px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 120px 5%;
+            background-color: var(--secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .products-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px 10px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .products-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-card {
+            min-width: 320px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            scroll-snap-align: start;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            height: 280px;
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .product-image::after {
+            content: 'QUICK VIEW';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .product-card:hover .product-image::after {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-info p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .quick-view {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--text);
+            padding: 10px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+        }
+
+        .quick-view:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+        }
+
+        /* Best Selling Product */
+        .best-selling {
+            padding: 120px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .best-selling-product {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .product-image-large {
+            flex: 1;
+            height: 500px;
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            font-size: 18px;
+            color: var(--text-secondary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-large::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .product-details p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        .add-to-cart {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 80px 5% 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 54px;
+            }
+            
+            .best-selling-product {
+                gap: 40px;
+            }
+            
+            .product-image-large {
+                height: 400px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .about h2, .section-title {
+                font-size: 36px;
+            }
+            
+            .best-selling-product {
+                flex-direction: column;
+            }
+            
+            .product-image-large {
+                width: 100%;
+            }
+            
+            .product-details h2 {
+                font-size: 36px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .about h2, .section-title {
+                font-size: 32px;
+            }
+            
+            .product-card {
+                min-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Discount Banner -->
+    <div class="discount-banner">
+        <div class="banner-text">This website build by harmain ali aka harmain.dev</div>
+    </div>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-toggle">
+            <i class="fas fa-bars"></i>
+            <span>Products</span>
+        </div>
+        <div class="logo">
+            <i class="fas fa-crown"></i>
+            The Trend Hunters
+        </div>
+        <div class="cart">
+            <i class="fas fa-shopping-bag"></i>
+            <div class="cart-count">0</div>
+        </div>
+    </nav>
+    
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <div class="close-btn">
+            <i class="fas fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="#">Necklaces</a></li>
+            <li><a href="#">Earrings</a></li>
+            <li><a href="#">Bracelets</a></li>
+            <li><a href="#">Rings</a></li>
+        </ul>
+        
+        <div class="login-section">
+            <a href="#" class="login-link">LOG IN</a>
+            <p>No account yet?</p>
+            <a href="#" class="create-account">Create My Account</a>
+        </div>
+        
+        <div class="language-currency">
+            <div class="language">
+                <i class="fas fa-globe"></i>
+                <span>EN</span>
+            </div>
+            <div class="currency">
+                <i class="fas fa-rupee-sign"></i>
+                <span>PKR</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>The Trend Hunters</h1>
+        <p>Exquisite jewelry designs that celebrate femininity and modern elegance.</p>
+        <a href="#" class="shop-now-btn">SHOP NOW</a>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about">
+        <h2>ABOUT US</h2>
+        <p>We blend contemporary design with traditional craftsmanship to create jewelry that enhances your beauty and celebrates every special moment in your life.</p>
+        <div class="read-about">
+            <a href="#" class="read-about-btn">READ ABOUT US</a>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="products">
+        <h2 class="section-title">Explore our exquisite collection</h2>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-image">Golden Pearl Necklace</div>
+                <div class="product-info">
+                    <h3>Golden Pearl Necklace</h3>
+                    <p>Elegant golden chain with freshwater pearls, perfect for special occasions.</p>
+                    <div class="product-price">Rs. 12,500</div>
+                    <a href="#" class="quick-view">QUICK VIEW</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">Diamond Stud Earrings</div>
+                <div class="product-info">
+                    <h3>Diamond Stud Earrings</h3>
+                    <p>Classic diamond studs that add sparkle to any outfit, day or night.</p>
+                    <div class="product-price">Rs. 24,800</div>
+                    <a href="#" class="quick-view">QUICK VIEW</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">Rose Gold Bangle Set</div>
+                <div class="product-info">
+                    <h3>Rose Gold Bangle Set</h3>
+                    <p>Stackable rose gold bangles with delicate engravings for a modern look.</p>
+                    <div class="product-price">Rs. 9,900</div>
+                    <a href="#" class="quick-view">QUICK VIEW</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">Sapphire Statement Ring</div>
+                <div class="product-info">
+                    <h3>Sapphire Statement Ring</h3>
+                    <p>Bold blue sapphire surrounded by diamonds in a sterling silver setting.</p>
+                    <div class="product-price">Rs. 18,750</div>
+                    <a href="#" class="quick-view">QUICK VIEW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Best Selling Product -->
+    <section class="best-selling">
+        <h2 class="section-title">Our Best Seller</h2>
+        <div class="best-selling-product">
+            <div class="product-image-large">Golden Pearl Necklace</div>
+            <div class="product-details">
+                <h2>Golden Pearl Necklace</h2>
+                <p>Our best-selling golden pearl necklace features a delicate 18k gold-plated chain adorned with genuine freshwater pearls. This versatile piece transitions effortlessly from daytime elegance to evening sophistication, making it a favorite among our customers.</p>
+                <div class="price">Rs. 12,500</div>
+                <a href="#" class="add-to-cart">ADD TO CART</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">All Jewelry</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 The Trend Hunters. All rights reserved. | This website build by harmain ali aka harmain.dev</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Toggle side navigation
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.side-nav').classList.add('active');
+        });
+        
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            document.querySelector('.side-nav').classList.remove('active');
+        });
+        
+        // Close side nav when clicking outside
+        document.addEventListener('click', function(event) {
+            const sideNav = document.querySelector('.side-nav');
+            const navToggle = document.querySelector('.nav-toggle');
+            
+            if (!sideNav.contains(event.target) && !navToggle.contains(event.target) && sideNav.classList.contains('active')) {
+                sideNav.classList.remove('active');
+            }
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Product card hover effects
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart, .quick-view');
+        const cartCount = document.querySelector('.cart-count');
+        let count = 0;
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                count++;
+                cartCount.textContent = count;
+                
+                // Add animation to cart icon
+                cartCount.parentElement.classList.add('pulse');
+                setTimeout(() => {
+                    cartCount.parentElement.classList.remove('pulse');
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
